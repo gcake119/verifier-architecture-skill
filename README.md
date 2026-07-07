@@ -83,6 +83,37 @@ Proposal
 
 Verifier Profile 決定「哪些行為需要哪些驗證」。TDD 則用來實作 deterministic verifier 的 red -> green -> refactor loop。
 
+## Verifier ID 慣例 / Verifier ID Convention
+
+Verifier Profile 應使用穩定 ID，讓 tasks、review notes 與 evidence 可以追蹤同一個驗證義務。
+
+建議格式：
+
+```text
+<scope>-<type>-<number>
+```
+
+範例：
+
+- `PROJECT-TYPE-001`
+- `COORD-ARCH-001`
+- `FE-E2E-001`
+- `BE-CONTRACT-001`
+- `TASK-MANUAL-001`
+
+不要在 review 開始後重排 ID。若 verifier 不再需要，請標成 superseded、not-needed，並保留原因。
+
+## 發佈與貢獻 / Release and Contribution
+
+這個 repo 採小核心維護：`SKILL.md` 定義 agent 行為，`references/` 提供判斷框架，`templates/` 提供可複製的輸出骨架。
+
+維護原則：
+
+- 先保持 skill contract 清楚，再增加新的 reference 或 template。
+- 不把特定專案的私有流程寫死進核心 skill。
+- 新增 verifier 類型時，同步更新 taxonomy、template 欄位與 README 範例。
+- 發佈前至少確認 `scripts/install.sh` 可以從 GitHub clone 並安裝 `skills/verifier-architecture/SKILL.md`。
+
 ## Repo 內容 / Repository Layout
 
 ```text

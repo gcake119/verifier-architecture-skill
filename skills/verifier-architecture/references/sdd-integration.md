@@ -35,6 +35,24 @@ Use these fields when the repo already supports structured artifacts:
 - `manual_review_required`: why human judgment is needed.
 - `not_automated_reason`: why a verifier stays manual or advisory.
 
+## Verifier ID Convention
+
+Use stable verifier IDs in tasks, evidence bundles, and review notes:
+
+```text
+<scope>-<type>-<number>
+```
+
+Examples:
+
+- `PROJECT-TYPE-001`: project-wide typecheck or build verifier.
+- `COORD-ARCH-001`: coordination-level architecture or SSOT verifier.
+- `FE-E2E-001`: frontend browser smoke verifier.
+- `BE-CONTRACT-001`: backend schema, API, or data-contract verifier.
+- `TASK-MANUAL-001`: task-specific manual review verifier.
+
+Keep IDs stable after tasks reference them. If a verifier is no longer needed, mark it `not-needed` or superseded instead of reusing the ID for a different obligation.
+
 ## TDD Relationship
 
 Use the verifier profile to decide the first failing test:

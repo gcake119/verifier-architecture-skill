@@ -14,13 +14,19 @@ trap cleanup EXIT
 
 mkdir -p "$SKILLS_DIR"
 
+git clone --depth 1 "$REPO_URL" "$TMP_DIR/repo"
+
+if [ ! -f "$TMP_DIR/repo/skills/verifier-architecture/SKILL.md" ]; then
+  echo "Error: cloned repository does not contain skills/verifier-architecture/SKILL.md" >&2
+  exit 1
+fi
+
 if [ -d "$TARGET" ]; then
   BACKUP="$TARGET.backup-$(date +%Y%m%d-%H%M%S)"
   mv "$TARGET" "$BACKUP"
   echo "Backed up existing skill to $BACKUP"
 fi
 
-git clone --depth 1 "$REPO_URL" "$TMP_DIR/repo" >/dev/null 2>&1
 cp -R "$TMP_DIR/repo/skills/verifier-architecture" "$TARGET"
 
 echo "Installed verifier-architecture skill to $TARGET"
