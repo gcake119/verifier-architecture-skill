@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verifier Architecture"
+  short_description: "Design project-specific verification gates"
+  default_prompt: "Use $verifier-architecture to design a verifier profile for this Spectra change before implementation."
